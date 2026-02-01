@@ -1,0 +1,32 @@
+
+        <div class="welcome"><h1>View Your Cart</h1></div>
+        <form method="post">
+            <div class="topnav" id="myTopnav">
+                <a class="active" href="homepage.jsp"><img class="logo" src="Logo.png" alt="logo" width="110" height="110" /></a>
+
+                <span class="floatRight">
+                    <%                        
+                        String userid = (String) session.getAttribute("userid");
+                        if (userid == null) {
+                        	  out.println("<a href='Registration.jsp'>Create Account</a>");
+                              out.println("<a href='admin_Login.jsp'>Manufacture Login</a>");
+                              out.println("<a href='supplier_Login.jsp'>Suppiler Login</a>");
+                              out.println("<a href='Login.jsp'>Customer Login</a>");
+                        }  
+                        else {
+                        	out.println("<a href='homepage.jsp'>Product</a>");
+                            out.println("<a href='purchaseHistory.jsp'>Purchase History</a>");
+                            out.println("<a href='viewcart.jsp'>View Cart</a>");
+                            out.println("<a href='Login.jsp'>Logout</a>");
+                        }
+                    %>
+                    <%
+                        String logout = request.getParameter("logout");
+                        if (logout != null) {
+                            session.invalidate();
+                            response.sendRedirect("Login.jsp");
+                        }
+                    %>
+                </span>
+            </div>
+          
